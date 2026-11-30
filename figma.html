@@ -398,10 +398,11 @@
                 </div>
             </div>
             <div class="header-right">
-                <div class="search-bar">
-                    <div class="search-icon"></div>
-                    <span>Поиск</span>
-                </div>
+               <div id="mainMethodsPanel">
+    <button id="loginBtn">GitHub ✨</button>
+    <button id="googleLoginBtn">Google 🌟</button>
+    <button id="showEmailFormBtn">Войти по почте 🌸</button>
+  </div>
                 <button class="btn-login" onclick="openModal()">Личный кабинет</button>
             </div>
         </header>
@@ -556,5 +557,118 @@
             }, 2000);
         }
     </script>
+    
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+  import { 
+    getAuth, 
+    signInWithPopup, 
+    GithubAuthProvider, 
+    GoogleAuthProvider, 
+    signOut, 
+    onAuthStateChanged, 
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword 
+  } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDRbQUs_sX9y_Oz6GI-uiRbnBbov_YTZYo",
+    authDomain: "fjfjf-bf120.firebaseapp.com",
+    projectId: "fjfjf-bf120",
+    storageBucket: "fjfjf-bf120.appspot.com",
+    messagingSenderId: "313859445563",
+    appId: "1:313859445563:web:1ad75f62d5da494c5ddd1e"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  
+  const githubProvider = new GithubAuthProvider();
+  const googleProvider = new GoogleAuthProvider();
+
+  const welcomeHeader = document.getElementById('welcomeHeader');
+  const loginBtn = document.getElementById('loginBtn');
+  const googleLoginBtn = document.getElementById('googleLoginBtn');
+  const logoutBtn = document.getElementById('logoutBtn');
+  
+  const mainMethodsPanel = document.getElementById('mainMethodsPanel');
+  const showEmailFormBtn = document.getElementById('showEmailFormBtn');
+  const backToMethodsBtn = document.getElementById('backToMethodsBtn');
+  
+  const emailForm = document.getElementById('emailForm');
+  const emailInput = document.getElementById('emailInput');
+  const passwordInput = document.getElementById('passwordInput');
+  const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+  const emailLoginBtn = document.getElementById('emailLoginBtn');
+  const emailRegisterBtn = document.getElementById('emailRegisterBtn');
+
+  showEmailFormBtn.addEventListener('click', () => {
+    mainMethodsPanel.style.display = 'none';
+    emailForm.style.display = 'block';
+  });
+
+  backToMethodsBtn.addEventListener('click', () => {
+    emailForm.style.display = 'none';
+    mainMethodsPanel.style.display = 'block';
+  });
+
+  togglePasswordBtn.addEventListener('click', () => {
+    if (passwordInput.type === 'password') {
+      passwordInput.type = 'text';
+      togglePasswordBtn.textContent = '🙈';
+    } else {
+      passwordInput.type = 'password';
+      togglePasswordBtn.textContent = '👁️';
+    }
+  });
+
+  emailRegisterBtn.addEventListener('click', () => {
+    createUserWithEmailAndPassword(auth, emailInput.value, passwordInput.value)
+      .catch(err => console.error(err));
+  });
+
+  emailLoginBtn.addEventListener('click', () => {
+    signInWithEmailAndPassword(auth, emailInput.value, passwordInput.value)
+      .catch(err => console.error(err));
+  });
+
+  loginBtn.addEventListener('click', () => {
+    signInWithPopup(auth, githubProvider).catch(err => console.error(err));
+  });
+
+  googleLoginBtn.addEventListener('click', () => {
+    signInWithPopup(auth, googleProvider).catch(err => console.error(err));
+  });
+
+  logoutBtn.addEventListener('click', () => {
+    signOut(auth).catch(err => console.error(err));
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      const name = user.displayName || user.email || 'Друг';
+      welcomeHeader.textContent = `Привет, ${name}! 💕`;
+      mainMethodsPanel.style.display = 'none';
+      emailForm.style.display = 'none';
+      logoutBtn.style.display = 'inline-block';
+    } else {
+      welcomeHeader.textContent = 'Привет! 💕';
+      mainMethodsPanel.style.display = 'block';
+      emailForm.style.display = 'none';
+      logoutBtn.style.display = 'none';
+    }
+  });
+
+  // Статичные сердечки на фоне
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.top = Math.random() * 100 + 'vh';
+    heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+    document.body.appendChild(heart);
+  }
+</script>
 </body>
 </html>
