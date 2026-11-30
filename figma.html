@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LinkyLoop - Аренда дизайнерской одежды</title>
     <style>
-        /* Базовые стили */
+        /* ================= ОСНОВНЫЕ СТИЛИ САЙТА (ИЗ МАКЕТА) ================= */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
@@ -30,7 +30,6 @@
             gap: 10px;
         }
 
-        /* Плейсхолдеры для изображений (крестики) */
         .img-placeholder {
             background-color: #d9d9d9;
             border: 1px solid #777;
@@ -49,12 +48,8 @@
             height: 1px;
             background-color: #777;
         }
-        .img-placeholder::before {
-            transform: rotate(30deg);
-        }
-        .img-placeholder::after {
-            transform: rotate(-30deg);
-        }
+        .img-placeholder::before { transform: rotate(30deg); }
+        .img-placeholder::after { transform: rotate(-30deg); }
 
         /* Шапка */
         header {
@@ -87,9 +82,7 @@
             text-decoration: none;
         }
 
-        .nav-links a:hover {
-            text-decoration: underline;
-        }
+        .nav-links a:hover { text-decoration: underline; }
 
         .header-right {
             display: flex;
@@ -126,8 +119,8 @@
             right: -3px;
         }
 
-        /* Кнопки */
-        button {
+        /* Кнопки сайта */
+        .site-btn {
             background-color: #a6a6a6;
             border: 1px solid #777;
             padding: 8px 15px;
@@ -137,15 +130,12 @@
             color: #000;
         }
 
-        button:active {
+        .site-btn:active {
             transform: scale(0.97);
             background-color: #888;
         }
 
-        .btn-login {
-            width: 120px;
-            text-align: center;
-        }
+        .btn-login { width: 120px; text-align: center; }
 
         /* Главный баннер */
         .hero {
@@ -156,10 +146,7 @@
             align-items: center;
         }
 
-        .hero-img {
-            flex: 1;
-            height: 250px;
-        }
+        .hero-img { flex: 1; height: 250px; }
 
         .hero-text {
             flex: 1;
@@ -170,21 +157,9 @@
             padding-right: 20px;
         }
 
-        .hero-text h1 {
-            font-size: 20px;
-            font-weight: normal;
-            margin-bottom: 5px;
-        }
-
-        .hero-text p {
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-
-        .btn-catalog {
-            padding: 10px 30px;
-            font-size: 16px;
-        }
+        .hero-text h1 { font-size: 20px; font-weight: normal; margin-bottom: 5px; }
+        .hero-text p { font-size: 14px; margin-bottom: 20px; }
+        .btn-catalog { padding: 10px 30px; font-size: 16px; }
 
         /* Секция Новинки */
         .section-title {
@@ -202,51 +177,25 @@
             padding: 0 20px 20px 20px;
         }
 
-        .product-card {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-img {
-            width: 100%;
-            height: 120px;
-            margin-bottom: 8px;
-        }
-
-        .product-info {
-            font-size: 11px;
-            line-height: 1.4;
-        }
+        .product-card { display: flex; flex-direction: column; }
+        .product-img { width: 100%; height: 120px; margin-bottom: 8px; }
+        .product-info { font-size: 11px; line-height: 1.4; }
 
         /* Как это работает */
-        .how-it-works {
-            padding: 0 20px 20px 20px;
-        }
-
+        .how-it-works { padding: 0 20px 20px 20px; }
         .steps-row {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 10px;
             margin-bottom: 10px;
         }
-
-        .step-btn {
-            padding: 10px;
-            font-size: 13px;
-            text-align: center;
-        }
-
+        .step-btn { padding: 10px; font-size: 13px; text-align: center; }
         .features-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
         }
-
-        .feature-btn {
-            padding: 10px;
-            font-size: 12px;
-            text-align: left;
-        }
+        .feature-btn { padding: 10px; font-size: 12px; text-align: left; }
 
         /* Футер */
         footer {
@@ -258,108 +207,119 @@
             margin-top: 10px;
         }
 
-        .footer-left {
-            display: flex;
-            align-items: center;
-            gap: 15px;
+        .footer-left { display: flex; align-items: center; gap: 15px; }
+        .footer-logo-img { width: 80px; height: 60px; }
+        .footer-brand { font-size: 18px; }
+        .footer-links { display: flex; gap: 20px; font-size: 11px; }
+        .footer-links a { color: #000; text-decoration: none; }
+        .footer-socials { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; }
+        .social-icons { display: flex; gap: 8px; font-size: 16px; }
+
+        /* ================= СТИЛИ ДЛЯ АВТОРИЗАЦИИ (ИЗ ВАШЕГО КОДА) ================= */
+        :root {
+            --bg-color: #e5e5e5;        
+            --card-bg: rgba(255, 255, 255, 0.95); 
+            --accent-color: #ff4d6d;    
+            --border-color: #ffb3c1;    
+            --hover-bg: #fff0f3;        
         }
 
-        .footer-logo-img {
-            width: 80px;
-            height: 60px;
-        }
-
-        .footer-brand {
-            font-size: 18px;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 20px;
-            font-size: 11px;
-        }
-
-        .footer-links a {
-            color: #000;
-            text-decoration: none;
-        }
-
-        .footer-socials {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-            font-size: 11px;
-        }
-
-        .social-icons {
-            display: flex;
-            gap: 8px;
-            font-size: 16px;
-        }
-
-        /* Модальное окно */
         .modal-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            display: none;
+            background: rgba(0, 0, 0, 0.6);
+            display: none; /* Скрыто по умолчанию */
             justify-content: center;
             align-items: center;
             z-index: 1000;
+            backdrop-filter: blur(3px);
         }
 
-        .modal {
-            background: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            width: 350px;
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.5);
             text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 10;
+            border: 3px solid var(--border-color);
+            width: 340px;
+            position: relative;
+            animation: popIn 0.3s ease-out;
         }
 
-        .modal h2 {
-            font-size: 18px;
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .card h2 {
+            color: var(--accent-color);
             margin-bottom: 20px;
-            font-weight: normal;
         }
 
-        .modal-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
+        .card input {
+            display: block;
             width: 100%;
-            padding: 12px;
-            margin-bottom: 10px;
-            font-size: 14px;
-            border-radius: 4px;
-            border: 1px solid #ccc;
-            background: #f9f9f9;
+            box-sizing: border-box;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            outline: none;
+            font-family: inherit;
+            color: var(--accent-color);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .card input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 8px rgba(255, 77, 109, 0.2);
+        }
+
+        .card button {
+            background-color: #ffffff;
+            border: 2px solid var(--border-color);
+            color: var(--accent-color);
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 50px;
             cursor: pointer;
-            transition: background 0.2s;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
 
-        .modal-btn:hover {
-            background: #eee;
+        .card button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(255, 77, 109, 0.3);
+            background-color: var(--hover-bg);
         }
 
-        .modal-btn svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .close-modal {
-            margin-top: 15px;
+        .card .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
             background: none;
             border: none;
-            color: #666;
+            font-size: 20px;
+            color: #999;
             cursor: pointer;
-            text-decoration: underline;
-            font-size: 12px;
+            padding: 0;
+            margin: 0;
+            box-shadow: none;
+            transition: color 0.2s;
+        }
+        .card .close-btn:hover {
+            color: var(--accent-color);
+            transform: none;
+            box-shadow: none;
+            background: none;
         }
 
         /* Всплывающее уведомление (Toast) */
@@ -378,9 +338,7 @@
             pointer-events: none;
             z-index: 2000;
         }
-        .toast.show {
-            opacity: 1;
-        }
+        .toast.show { opacity: 1; }
     </style>
 </head>
 <body>
@@ -398,12 +356,11 @@
                 </div>
             </div>
             <div class="header-right">
-               <div id="mainMethodsPanel">
-    <button id="loginBtn">GitHub ✨</button>
-    <button id="googleLoginBtn">Google 🌟</button>
-    <button id="showEmailFormBtn">Войти по почте 🌸</button>
-  </div>
-                <button class="btn-login" onclick="openModal()">Личный кабинет</button>
+                <div class="search-bar">
+                    <div class="search-icon"></div>
+                    <span>Поиск</span>
+                </div>
+                <button class="site-btn btn-login" id="openAuthBtn">Личный кабинет</button>
             </div>
         </header>
 
@@ -413,33 +370,10 @@
             <div class="hero-text">
                 <h1>Аренда дизайнерской одежды</h1>
                 <p>Образы для особых случаев без покупки</p>
-                <button class="btn-catalog" onclick="showToast('Открытие каталога одежды...')">Смотреть каталог</button>
+                <button class="site-btn btn-catalog" onclick="showToast('Открытие каталога одежды...')">Смотреть каталог</button>
             </div>
         </section>
-<div class="card">
-  <h2 id="welcomeHeader">Привет! 💕</h2>
-  
-  <div id="mainMethodsPanel">
-    <button id="loginBtn">GitHub ✨</button>
-    <button id="googleLoginBtn">Google 🌟</button>
-    <button id="showEmailFormBtn">Войти по почте 🌸</button>
-  </div>
 
-  <div id="emailForm" style="display: none;">
-    <input type="email" id="emailInput" placeholder="Электронная почта 📧">
-    <div style="position: relative; width: 100%;">
-      <input type="password" id="passwordInput" placeholder="Пароль 🔑">
-      <button type="button" id="togglePasswordBtn" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); border: none; background: none; font-size: 18px; cursor: pointer; padding: 0; margin: 0; box-shadow: none;">👁️</button>
-    </div>
-    <div style="display: flex; justify-content: center; gap: 5px; flex-wrap: wrap;">
-      <button id="emailLoginBtn" style="padding: 10px 20px;">Войти</button>
-      <button id="emailRegisterBtn" style="padding: 10px 20px;">Регистрация</button>
-    </div>
-    <button id="backToMethodsBtn" style="font-size: 13px; padding: 5px 15px; border-color: #ccc; color: #666;">Назад 🔙</button>
-  </div>
-
-  <button id="logoutBtn" style="display:none;">Выйти 💖</button>
-</div>
         <!-- Новинки -->
         <h2 class="section-title">Новинки</h2>
         <section class="products">
@@ -477,14 +411,14 @@
         <section class="how-it-works">
             <h2 class="section-title" style="padding: 0; margin-bottom: 15px;">Как это работает?</h2>
             <div class="steps-row">
-                <button class="step-btn" onclick="showToast('Шаг 1: Выбор одежды')">1. Выбор</button>
-                <button class="step-btn" onclick="showToast('Шаг 2: Бронирование')">2. Бронь</button>
-                <button class="step-btn" onclick="showToast('Шаг 3: Доставка')">3. Доставка</button>
-                <button class="step-btn" onclick="showToast('Шаг 4: Возврат')">4. Возврат</button>
+                <button class="site-btn step-btn" onclick="showToast('Шаг 1: Выбор одежды')">1. Выбор</button>
+                <button class="site-btn step-btn" onclick="showToast('Шаг 2: Бронирование')">2. Бронь</button>
+                <button class="site-btn step-btn" onclick="showToast('Шаг 3: Доставка')">3. Доставка</button>
+                <button class="site-btn step-btn" onclick="showToast('Шаг 4: Возврат')">4. Возврат</button>
             </div>
             <div class="features-row">
-                <button class="feature-btn" onclick="showToast('Подробнее о преимуществах')">Преимущества: страховка, химчистка, курьер</button>
-                <button class="feature-btn" onclick="showToast('Список брендов и отзывы')">Бренды-партнеры, отзывы клиентов</button>
+                <button class="site-btn feature-btn" onclick="showToast('Подробнее о преимуществах')">Преимущества: страховка, химчистка, курьер</button>
+                <button class="site-btn feature-btn" onclick="showToast('Список брендов и отзывы')">Бренды-партнеры, отзывы клиентов</button>
             </div>
         </section>
 
@@ -510,63 +444,66 @@
         </footer>
     </div>
 
-    <!-- Модальное окно входа -->
-    <div class="modal-overlay" id="loginModal">
-        <div class="modal">
-            <h2>Вход в личный кабинет</h2>
+    <!-- ================= МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ ================= -->
+    <div class="modal-overlay" id="authModal">
+        <div class="card">
+            <button class="close-btn" id="closeAuthBtn">✕</button>
             
-            <button class="modal-btn" onclick="loginWith('Google')">
-                <!-- Иконка Google -->
-                <svg viewBox="0 0 24 24">
-                    <path fill="#EA4335" d="M12 5.04c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.76 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.87 6.16-4.87z"/>
-                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.86-3c-1.08.73-2.46 1.16-3.42 1.16-2.86 0-5.29-2.27-6.16-4.87H2.18v3.02C3.99 20.53 7.7 23 12 23z"/>
-                </svg>
-                Войти через Google
-            </button>
+            <h2 id="welcomeHeader">Привет! 💕</h2>
+            
+            <!-- Главное меню выбора способа входа -->
+            <div id="mainMethodsPanel">
+                <button id="loginBtn">GitHub ✨</button>
+                <button id="googleLoginBtn">Google 🌟</button>
+                <button id="showEmailFormBtn">Войти по почте 🌸</button>
+            </div>
 
-            <button class="modal-btn" onclick="loginWith('GitHub')">
-                <!-- Иконка GitHub -->
-                <svg viewBox="0 0 24 24">
-                    <path fill="#333" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-                Войти через GitHub
-            </button>
+            <!-- Форма входа по Email -->
+            <div id="emailForm" style="display: none;">
+                <input type="email" id="emailInput" placeholder="Электронная почта 📧">
+                <div style="position: relative; width: 100%;">
+                    <input type="password" id="passwordInput" placeholder="Пароль 🔑">
+                    <button type="button" id="togglePasswordBtn" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); border: none; background: none; font-size: 18px; cursor: pointer; padding: 0; margin: 0; box-shadow: none;">👁️</button>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 5px; flex-wrap: wrap;">
+                    <button id="emailLoginBtn" style="padding: 10px 20px;">Войти</button>
+                    <button id="emailRegisterBtn" style="padding: 10px 20px;">Регистрация</button>
+                </div>
+                <button id="backToMethodsBtn" style="font-size: 13px; padding: 5px 15px; border-color: #ccc; color: #666; margin-top: 15px;">Назад 🔙</button>
+            </div>
 
-            <button class="close-modal" onclick="closeModal()">Отмена</button>
+            <!-- Кнопка выхода -->
+            <button id="logoutBtn" style="display:none;">Выйти 💖</button>
         </div>
     </div>
 
     <!-- Всплывающее уведомление -->
     <div class="toast" id="toast">Текст уведомления</div>
 
+    <!-- ================= СКРИПТЫ ================= -->
+    <!-- Скрипт для логики сайта (Toast, открытие модалки) -->
     <script>
-        // Логика модального окна
-        const modal = document.getElementById('loginModal');
+        // Управление модальным окном
+        const authModal = document.getElementById('authModal');
+        const openAuthBtn = document.getElementById('openAuthBtn');
+        const closeAuthBtn = document.getElementById('closeAuthBtn');
 
-        function openModal() {
-            modal.style.display = 'flex';
-        }
+        openAuthBtn.addEventListener('click', () => {
+            authModal.style.display = 'flex';
+        });
 
-        function closeModal() {
-            modal.style.display = 'none';
-        }
+        closeAuthBtn.addEventListener('click', () => {
+            authModal.style.display = 'none';
+        });
 
         // Закрытие по клику вне окна
-        modal.addEventListener('click', function(e) {
-            if (e.target === modal) {
-                closeModal();
+        authModal.addEventListener('click', (e) => {
+            if (e.target === authModal) {
+                authModal.style.display = 'none';
             }
         });
 
-        // Имитация входа
-        function loginWith(provider) {
-            closeModal();
-            showToast(`Успешный вход через ${provider}!`);
-        }
-
-        // Логика всплывающих уведомлений (Toast)
+        // Toast уведомления
         let toastTimeout;
         const toastElement = document.getElementById('toast');
 
@@ -580,118 +517,113 @@
             }, 2000);
         }
     </script>
-    
-<script type="module">
-  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
-  import { 
-    getAuth, 
-    signInWithPopup, 
-    GithubAuthProvider, 
-    GoogleAuthProvider, 
-    signOut, 
-    onAuthStateChanged, 
-    signInWithEmailAndPassword,
-    createUserWithEmailAndPassword 
-  } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyDRbQUs_sX9y_Oz6GI-uiRbnBbov_YTZYo",
-    authDomain: "fjfjf-bf120.firebaseapp.com",
-    projectId: "fjfjf-bf120",
-    storageBucket: "fjfjf-bf120.appspot.com",
-    messagingSenderId: "313859445563",
-    appId: "1:313859445563:web:1ad75f62d5da494c5ddd1e"
-  };
+    <!-- Firebase Скрипт (Авторизация) -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+        import { 
+            getAuth, 
+            signInWithPopup, 
+            GithubAuthProvider, 
+            GoogleAuthProvider, 
+            signOut, 
+            onAuthStateChanged, 
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword 
+        } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  
-  const githubProvider = new GithubAuthProvider();
-  const googleProvider = new GoogleAuthProvider();
+        const firebaseConfig = {
+            apiKey: "AIzaSyDRbQUs_sX9y_Oz6GI-uiRbnBbov_YTZYo",
+            authDomain: "fjfjf-bf120.firebaseapp.com",
+            projectId: "fjfjf-bf120",
+            storageBucket: "fjfjf-bf120.appspot.com",
+            messagingSenderId: "313859445563",
+            appId: "1:313859445563:web:1ad75f62d5da494c5ddd1e"
+        };
 
-  const welcomeHeader = document.getElementById('welcomeHeader');
-  const loginBtn = document.getElementById('loginBtn');
-  const googleLoginBtn = document.getElementById('googleLoginBtn');
-  const logoutBtn = document.getElementById('logoutBtn');
-  
-  const mainMethodsPanel = document.getElementById('mainMethodsPanel');
-  const showEmailFormBtn = document.getElementById('showEmailFormBtn');
-  const backToMethodsBtn = document.getElementById('backToMethodsBtn');
-  
-  const emailForm = document.getElementById('emailForm');
-  const emailInput = document.getElementById('emailInput');
-  const passwordInput = document.getElementById('passwordInput');
-  const togglePasswordBtn = document.getElementById('togglePasswordBtn');
-  const emailLoginBtn = document.getElementById('emailLoginBtn');
-  const emailRegisterBtn = document.getElementById('emailRegisterBtn');
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        
+        const githubProvider = new GithubAuthProvider();
+        const googleProvider = new GoogleAuthProvider();
 
-  showEmailFormBtn.addEventListener('click', () => {
-    mainMethodsPanel.style.display = 'none';
-    emailForm.style.display = 'block';
-  });
+        // Элементы интерфейса авторизации
+        const welcomeHeader = document.getElementById('welcomeHeader');
+        const loginBtn = document.getElementById('loginBtn');
+        const googleLoginBtn = document.getElementById('googleLoginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const mainMethodsPanel = document.getElementById('mainMethodsPanel');
+        const showEmailFormBtn = document.getElementById('showEmailFormBtn');
+        const backToMethodsBtn = document.getElementById('backToMethodsBtn');
+        const emailForm = document.getElementById('emailForm');
+        const emailInput = document.getElementById('emailInput');
+        const passwordInput = document.getElementById('passwordInput');
+        const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+        const emailLoginBtn = document.getElementById('emailLoginBtn');
+        const emailRegisterBtn = document.getElementById('emailRegisterBtn');
 
-  backToMethodsBtn.addEventListener('click', () => {
-    emailForm.style.display = 'none';
-    mainMethodsPanel.style.display = 'block';
-  });
+        // Логика переключения меню
+        showEmailFormBtn.addEventListener('click', () => {
+            mainMethodsPanel.style.display = 'none';
+            emailForm.style.display = 'block';
+        });
 
-  togglePasswordBtn.addEventListener('click', () => {
-    if (passwordInput.type === 'password') {
-      passwordInput.type = 'text';
-      togglePasswordBtn.textContent = '🙈';
-    } else {
-      passwordInput.type = 'password';
-      togglePasswordBtn.textContent = '👁️';
-    }
-  });
+        backToMethodsBtn.addEventListener('click', () => {
+            emailForm.style.display = 'none';
+            mainMethodsPanel.style.display = 'block';
+        });
 
-  emailRegisterBtn.addEventListener('click', () => {
-    createUserWithEmailAndPassword(auth, emailInput.value, passwordInput.value)
-      .catch(err => console.error(err));
-  });
+        togglePasswordBtn.addEventListener('click', () => {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                togglePasswordBtn.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                togglePasswordBtn.textContent = '👁️';
+            }
+        });
 
-  emailLoginBtn.addEventListener('click', () => {
-    signInWithEmailAndPassword(auth, emailInput.value, passwordInput.value)
-      .catch(err => console.error(err));
-  });
+        // Авторизация
+        emailRegisterBtn.addEventListener('click', () => {
+            createUserWithEmailAndPassword(auth, emailInput.value, passwordInput.value)
+                .catch(err => alert("Ошибка регистрации: " + err.message));
+        });
 
-  loginBtn.addEventListener('click', () => {
-    signInWithPopup(auth, githubProvider).catch(err => console.error(err));
-  });
+        emailLoginBtn.addEventListener('click', () => {
+            signInWithEmailAndPassword(auth, emailInput.value, passwordInput.value)
+                .catch(err => alert("Ошибка входа: " + err.message));
+        });
 
-  googleLoginBtn.addEventListener('click', () => {
-    signInWithPopup(auth, googleProvider).catch(err => console.error(err));
-  });
+        loginBtn.addEventListener('click', () => {
+            signInWithPopup(auth, githubProvider).catch(err => alert("Ошибка GitHub: " + err.message));
+        });
 
-  logoutBtn.addEventListener('click', () => {
-    signOut(auth).catch(err => console.error(err));
-  });
+        googleLoginBtn.addEventListener('click', () => {
+            signInWithPopup(auth, googleProvider).catch(err => alert("Ошибка Google: " + err.message));
+        });
 
-  onAuthStateChanged(auth, (user) => {
-    if (user) {
-      const name = user.displayName || user.email || 'Друг';
-      welcomeHeader.textContent = `Привет, ${name}! 💕`;
-      mainMethodsPanel.style.display = 'none';
-      emailForm.style.display = 'none';
-      logoutBtn.style.display = 'inline-block';
-    } else {
-      welcomeHeader.textContent = 'Привет! 💕';
-      mainMethodsPanel.style.display = 'block';
-      emailForm.style.display = 'none';
-      logoutBtn.style.display = 'none';
-    }
-  });
+        logoutBtn.addEventListener('click', () => {
+            signOut(auth).catch(err => alert("Ошибка выхода: " + err.message));
+        });
 
-  // Статичные сердечки на фоне
-  for (let i = 0; i < 25; i++) {
-    const heart = document.createElement('div');
-    heart.classList.add('heart');
-    heart.innerHTML = '❤️';
-    heart.style.left = Math.random() * 100 + 'vw';
-    heart.style.top = Math.random() * 100 + 'vh';
-    heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
-    document.body.appendChild(heart);
-  }
-</script>
+        // Отслеживание состояния пользователя
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                const name = user.displayName || user.email || 'Друг';
+                welcomeHeader.textContent = `Привет, ${name}! 💕`;
+                mainMethodsPanel.style.display = 'none';
+                emailForm.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                // Меняем текст кнопки в шапке, если вошли
+                document.getElementById('openAuthBtn').textContent = 'Мой профиль';
+            } else {
+                welcomeHeader.textContent = 'Привет! 💕';
+                mainMethodsPanel.style.display = 'block';
+                emailForm.style.display = 'none';
+                logoutBtn.style.display = 'none';
+                document.getElementById('openAuthBtn').textContent = 'Личный кабинет';
+            }
+        });
+    </script>
 </body>
 </html>
