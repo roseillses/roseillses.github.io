@@ -4,9 +4,17 @@
   <meta charset="UTF-8">
   <title>Cute Login</title>
   <style>
+    :root {
+      /* ПРОСТО ЗАМЕНИ ЭТИ ЦВЕТА НА ЦВЕТА С КАРТИНКИ 💕 */
+      --bg-color: #ffe5ec;        /* Фон страницы */
+      --card-bg: rgba(255, 255, 255, 0.9); /* Фон карточки */
+      --accent-color: #ff4d6d;    /* Главный цвет текста, заголовков и иконок */
+      --border-color: #ffb3c1;    /* Границы кнопок и полей */
+      --hover-bg: #fff0f3;        /* Цвет кнопок при наведении */
+    }
+
     body {
-      /* Фон: Rose Porcelain */
-      background-color: #EADEDD; 
+      background-color: var(--bg-color);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       display: flex;
       justify-content: center;
@@ -17,20 +25,17 @@
       position: relative;
     }
     .card {
-      background: rgba(255, 255, 255, 0.9);
+      background: var(--card-bg);
       padding: 40px;
       border-radius: 30px;
-      /* Тень: Vintage Blush с прозрачностью */
-      box-shadow: 0 10px 25px rgba(212, 168, 172, 0.5); 
+      box-shadow: 0 10px 25px rgba(255, 182, 193, 0.5);
       text-align: center;
       z-index: 10;
-      /* Рамка: Peony */
-      border: 3px solid #E5C4C6; 
+      border: 3px solid var(--border-color);
       width: 320px;
     }
     h2 {
-      /* Текст заголовка: Graphite */
-      color: #2C2C2E; 
+      color: var(--accent-color);
       margin-bottom: 20px;
     }
     input {
@@ -39,27 +44,22 @@
       box-sizing: border-box;
       padding: 10px 15px;
       margin: 10px 0;
-      /* Рамка инпута: Peony */
-      border: 2px solid #E5C4C6; 
+      border: 2px solid var(--border-color);
       border-radius: 50px;
       outline: none;
       font-family: inherit;
-      /* Текст в инпуте: Graphite */
-      color: #2C2C2E; 
+      color: var(--accent-color);
       text-align: center;
       transition: all 0.3s ease;
     }
     input:focus {
-      /* Фокус: Vintage Blush */
-      border-color: #D4A8AC; 
-      box-shadow: 0 0 8px rgba(212, 168, 172, 0.2);
+      border-color: var(--accent-color);
+      box-shadow: 0 0 8px rgba(255, 77, 109, 0.2);
     }
     button {
       background-color: #ffffff;
-      /* Рамка кнопки: Peony */
-      border: 2px solid #E5C4C6; 
-      /* Текст кнопки: Graphite */
-      color: #2C2C2E; 
+      border: 2px solid var(--border-color);
+      color: var(--accent-color);
       padding: 12px 28px;
       font-size: 16px;
       font-weight: bold;
@@ -71,18 +71,15 @@
     }
     button:hover {
       transform: scale(1.05);
-      /* Тень при наведении: Vintage Blush */
-      box-shadow: 0 6px 15px rgba(212, 168, 172, 0.3); 
-      /* Фон при наведении: Rose Porcelain (чуть светлее) */
-      background-color: #EADEDD; 
+      box-shadow: 0 6px 15px rgba(255, 77, 109, 0.3);
+      background-color: var(--hover-bg);
     }
     .heart {
       position: absolute;
-      /* Сердечки: Vintage Blush */
-      color: #D4A8AC; 
+      color: var(--accent-color);
       font-size: 24px;
       pointer-events: none;
-      opacity: 0.3; 
+      opacity: 0.3;
     }
   </style>
 </head>
@@ -91,25 +88,23 @@
 <div class="card">
   <h2 id="welcomeHeader">Привет! 💕</h2>
   
-  <!-- Основная панель входа -->
   <div id="mainMethodsPanel">
     <button id="loginBtn">GitHub ✨</button>
     <button id="googleLoginBtn">Google 🌟</button>
     <button id="showEmailFormBtn">Войти по почте 🌸</button>
   </div>
 
-  <!-- Форма входа по почте (изначально скрыта) -->
   <div id="emailForm" style="display: none;">
     <input type="email" id="emailInput" placeholder="Электронная почта 📧">
     <div style="position: relative; width: 100%;">
       <input type="password" id="passwordInput" placeholder="Пароль 🔑">
-      <button type="button" id="togglePasswordBtn" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: none; background: none; font-size: 18px; cursor: pointer; padding: 0; margin: 0; box-shadow: none; color: #2C2C2E;">👁️</button>
+      <button type="button" id="togglePasswordBtn" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); border: none; background: none; font-size: 18px; cursor: pointer; padding: 0; margin: 0; box-shadow: none;">👁️</button>
     </div>
     <div style="display: flex; justify-content: center; gap: 5px; flex-wrap: wrap;">
       <button id="emailLoginBtn" style="padding: 10px 20px;">Войти</button>
       <button id="emailRegisterBtn" style="padding: 10px 20px;">Регистрация</button>
     </div>
-    <button id="backToMethodsBtn" style="font-size: 13px; padding: 5px 15px; border-color: #D4A8AC; color: #2C2C2E;">Назад 🔙</button>
+    <button id="backToMethodsBtn" style="font-size: 13px; padding: 5px 15px; border-color: #ccc; color: #666;">Назад 🔙</button>
   </div>
 
   <button id="logoutBtn" style="display:none;">Выйти 💖</button>
@@ -159,19 +154,16 @@
   const emailLoginBtn = document.getElementById('emailLoginBtn');
   const emailRegisterBtn = document.getElementById('emailRegisterBtn');
 
-  // Показать вкладку входа по почте
   showEmailFormBtn.addEventListener('click', () => {
     mainMethodsPanel.style.display = 'none';
     emailForm.style.display = 'block';
   });
 
-  // Назад к методам входа
   backToMethodsBtn.addEventListener('click', () => {
     emailForm.style.display = 'none';
     mainMethodsPanel.style.display = 'block';
   });
 
-  // Показать/скрыть пароль
   togglePasswordBtn.addEventListener('click', () => {
     if (passwordInput.type === 'password') {
       passwordInput.type = 'text';
@@ -182,19 +174,16 @@
     }
   });
 
-  // Регистрация
   emailRegisterBtn.addEventListener('click', () => {
     createUserWithEmailAndPassword(auth, emailInput.value, passwordInput.value)
-      .catch(err => console.error("Ошибка регистрации:", err));
+      .catch(err => console.error(err));
   });
 
-  // Вход по почте
   emailLoginBtn.addEventListener('click', () => {
     signInWithEmailAndPassword(auth, emailInput.value, passwordInput.value)
-      .catch(err => console.error("Ошибка входа:", err));
+      .catch(err => console.error(err));
   });
 
-  // Социальный вход
   loginBtn.addEventListener('click', () => {
     signInWithPopup(auth, githubProvider).catch(err => console.error(err));
   });
@@ -203,12 +192,10 @@
     signInWithPopup(auth, googleProvider).catch(err => console.error(err));
   });
 
-  // Выход
   logoutBtn.addEventListener('click', () => {
     signOut(auth).catch(err => console.error(err));
   });
 
-  // Отслеживание состояния
   onAuthStateChanged(auth, (user) => {
     if (user) {
       const name = user.displayName || user.email || 'Друг';
@@ -224,7 +211,7 @@
     }
   });
 
-  // Генерация статичных сердечек на фоне
+  // Статичные сердечки на фоне
   for (let i = 0; i < 25; i++) {
     const heart = document.createElement('div');
     heart.classList.add('heart');
