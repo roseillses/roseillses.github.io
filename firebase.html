@@ -5,7 +5,6 @@
   <title>Cute Login</title>
   <style>
     :root {
-      /* ПРОСТО ЗАМЕНИ ЭТИ ЦВЕТА НА ЦВЕТА С КАРТИНКИ 💕 */
       --bg-color: #ffe5ec;        /* Фон страницы */
       --card-bg: rgba(255, 255, 255, 0.9); /* Фон карточки */
       --accent-color: #ff4d6d;    /* Главный цвет текста, заголовков и иконок */
@@ -81,6 +80,12 @@
       pointer-events: none;
       opacity: 0.3;
     }
+    #dbInfo {
+      margin-top: 15px;
+      color: var(--accent-color);
+      font-size: 14px;
+      font-style: italic;
+    }
   </style>
 </head>
 <body>
@@ -107,6 +112,8 @@
     <button id="backToMethodsBtn" style="font-size: 13px; padding: 5px 15px; border-color: #ccc; color: #666;">Назад 🔙</button>
   </div>
 
+  <!-- Блок для вывода данных из БД -->
+  <div id="dbInfo"></div>
   <button id="logoutBtn" style="display:none;">Выйти 💖</button>
 </div>
 
@@ -122,11 +129,19 @@
     signInWithEmailAndPassword,
     createUserWithEmailAndPassword 
   } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+  // Импортируем модули Realtime Database
+  import { 
+    getDatabase, 
+    ref, 
+    set, 
+    onValue 
+  } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
 
   const firebaseConfig = {
     apiKey: "AIzaSyDRbQUs_sX9y_Oz6GI-uiRbnBbov_YTZYo",
     authDomain: "fjfjf-bf120.firebaseapp.com",
     projectId: "fjfjf-bf120",
+    databaseURL: "https://fjfjf-bf120-default-rtdb.firebaseio.com",
     storageBucket: "fjfjf-bf120.appspot.com",
     messagingSenderId: "313859445563",
     appId: "1:313859445563:web:1ad75f62d5da494c5ddd1e"
@@ -134,6 +149,8 @@
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
+  // Инициализируем базу данных
+  const db = getDatabase(app);
   
   const githubProvider = new GithubAuthProvider();
   const googleProvider = new GoogleAuthProvider();
@@ -153,6 +170,9 @@
   const togglePasswordBtn = document.getElementById('togglePasswordBtn');
   const emailLoginBtn = document.getElementById('emailLoginBtn');
   const emailRegisterBtn = document.getElementById('emailRegisterBtn');
+  const dbInfo = document.getElementById('dbInfo');
+
+  let dbUnsubscribe = null;
 
   showEmailFormBtn.addEventListener('click', () => {
     mainMethodsPanel.style.display = 'none';
@@ -203,11 +223,36 @@
       mainMethodsPanel.style.display = 'none';
       emailForm.style.display = 'none';
       logoutBtn.style.display = 'inline-block';
+
+      // 1. ЗАПИСЬ: Сохраняем имя и время последнего входа в базу данных
+      const userRef = ref(db, 'users/' + user.uid);
+      set(userRef, {
+        username: name,
+        lastLogin: new Date().toLocaleString()
+      }).catch(err => console.error('Ошибка записи в БД:', err));
+
+      // 2. ЧТЕНИЕ: Слушаем изменения в реальном времени и выводим на экран
+      dbUnsubscribe = onValue(userRef, (snapshot) => {
+        const data = snapshot.val();
+        if (data && data.lastLogin) {
+          dbInfo.textContent = `Последний визит (из базы): ${data.lastLogin}`;
+        }
+      }, (err) => {
+        console.error('Ошибка чтения из БД:', err);
+      });
+
     } else {
       welcomeHeader.textContent = 'Привет! 💕';
       mainMethodsPanel.style.display = 'block';
       emailForm.style.display = 'none';
       logoutBtn.style.display = 'none';
+      dbInfo.textContent = '';
+      
+      // Отписываемся от слушателя БД при выходе из аккаунта
+      if (dbUnsubscribe) {
+        dbUnsubscribe();
+        dbUnsubscribe = null;
+      }
     }
   });
 
